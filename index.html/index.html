@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bizee - Start Your Business With Confidence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+ #welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    color: white;
+    font-family: 'Arial', sans-serif;
+  }
+
+  #welcome-text {
+    font-size: 3rem;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 0.15em solid white;
+    width: 20ch;
+    animation: typing 3s steps(20) forwards, blink 0.75s step-end infinite;
+  }
+
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 20ch }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent }
+  }
+
+  #logo-fade {
+    font-weight: bold;
+    font-size: 4rem;
+    color: #244705;
+    opacity: 0;
+    margin-top: 2rem;
+    transition: opacity 1.5s ease;
+  }
+
+  /* Responsive font sizes */
+  @media (max-width: 768px) {
+    #welcome-text {
+      font-size: 2rem;
+      width: 18ch;
+    }
+    #logo-fade {
+      font-size: 3rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #welcome-text {
+      font-size: 1.5rem;
+      width: 15ch;
+    }
+    #logo-fade {
+      font-size: 2.5rem;
+    }
+  }
+   /* Entity Selection */
+        .entity-selection {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+        }
+        
+        .entity-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid transparent;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #333;
+            backdrop-filter: blur(10px);
+        }
+        
+        .entity-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .entity-btn.active {
+            background: #244705;
+            color: white;
+            border-color: #244705;
+        }
+        
+        /* LLC Section */
+        .llc-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .llc-info h2 {
+            color: #244705;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        .feature-section {
+            margin-bottom: 2rem;
+        }
+        
+        .feature-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid #244705;
+        }
+        
+        .feature-header:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .feature-header h3 {
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .expand-icon {
+            color: #244705;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-content {
+            padding: 1rem;
+            color: #666;
+            line-height: 1.6;
+            display: none;
+        }
+        
+        .feature-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .llc-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .business-woman {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(45deg, #ff9800, #244705);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .business-woman::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .start-llc-btn {
+            background: #244705;
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(255, 87, 34, 0.3);
+        }
+        
+        .start-llc-btn:hover {
+            background: #e64a19;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 87, 34, 0.4);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .entity-selection {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .entity-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .llc-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem;
+            }
+            
+            .business-woman {
+                min-height: 300px;
+            }
+        }
+        
+        /* Glassmorphism effects */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Loading animation */
+        .loading {
+            opacity: 0;
+            animation: loadIn 0.6s ease forwards;
+        }
+        
+        @keyframes loadIn {
+            to { opacity: 1; }
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #244705;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #244705;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e64a19;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #333;
+            border: 2px solid #333;
+        }
+
+        .btn-secondary:hover {
+            background: #333;
+            color: white;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ff5722" opacity="0.1"><polygon points="0,0 1000,100 1000,0"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #333;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .highlight {
+            color: #244705;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #666;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab.active {
+            border-color: #244705;
+            background: #244705;
+            color: white;
+        }
+
+        .tab:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* LLC Launch Section */
+        .llc-launch {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .llc-form {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: #244705;
+        }
+
+        .trust-badge {
+            text-align: center;
+            margin: 4rem 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #244705 0%, #ff7043 100%);
+            color: white;
+            border-radius: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .trust-badge h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: #f9f9f9;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(45deg, #244705, #ff7043);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #244705, #ff7043);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Dashboard Section */
+        .dashboard {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .dashboard-preview {
+            background: #f5f5f5;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,87,34,0.1) 0%, rgba(255,112,67,0.1) 100%);
+        }
+
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .dashboard-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .dashboard-card:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        /* Customer Support Section */
+        .customer-support {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #333 0%, #555 100%);
+            color: white;
+        }
+
+        .support-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .support-features {
+            list-style: none;
+        }
+
+        .support-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .support-features li:before {
+            content: '✓';
+            color: #244705;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .support-image {
+            background: linear-gradient(135deg, #244705, #ff7043);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .support-image::before {
+            content: '🎧';
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        /* Entity Types Section */
+        .entity-types {
+            padding: 80px 0;
+            background: #f9f9f9;
+        }
+
+        .entity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+
+        .entity-tab {
+            padding: 1rem 2rem;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .entity-tab.active {
+            border-color: #244705;
+            background: #244705;
+            color: white;
+        }
+
+        .entity-details {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .entity-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .entity-features {
+            list-style: none;
+        }
+
+        .entity-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .entity-features li:hover {
+            background: #f5f5f5;
+            padding-left: 1rem;
+        }
+
+        .entity-image {
+            background: linear-gradient(135deg, #244705, #ff7043);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .reviews-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .review-card {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            color: #244705;
+            font-family: serif;
+        }
+
+        .stars {
+            color: #244705;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #244705;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #244705;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-tabs {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .llc-form {
+                flex-direction: column;
+            }
+
+            .support-content,
+            .entity-content,
+            .reviews-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 120px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .entity-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+     <div id="welcome-overlay">
+  <div id="welcome-text">Welcome to..........</div>
+  <div id="logo-fade">Incorpora Global</div>
+</div>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Incorpora Global</a>
+            <ul class="nav-links">
+                <li><a href="#formation">Business Formation</a></li>
+                <li><a href="#management">Business Management</a></li>
+                <li><a href="#about">About Incorpoa</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-secondary">Log in</a>
+                <a href="#" class="btn btn-primary">Get Started</a>
+            </div>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Start Your Business<br>With <span class="highlight">Confidence</span></h1>
+                <p>Your big idea deserves a bold execution.<br>Say goodbye to stress and hello to your new business.</p>
+                
+                <div class="hero-tabs">
+                    <div class="tab active">📋 Formation</div>
+                    <div class="tab">📦 Packages</div>
+                    <div class="tab">🔧 Services</div>
+                    <div class="tab">📚 Learn</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LLC Launch Section -->
+    <section class="llc-launch">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">Launch Your LLC in Minutes</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 3rem;">Say goodbye to stress and hello to your new business.</p>
+            
+            <div class="llc-form">
+                <div class="form-group">
+                    <select>
+                        <option>1️⃣ Pick Entity</option>
+                        <option>USA LLC</option>
+                        <option>UK LTD</option>
+                        <option>S Corporation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select>
+                        <option>2️⃣ Select State</option>
+                        <option>Wyoming</option>
+                        <option>Texas</option>
+                        <option>New York</option>
+                        <option>Florida</option>
+                    </select>
+                </div>
+                <a href="#" class="btn btn-primary">Start My Business</a>
+            </div>
+
+            <div class="trust-badge">
+                <h3>Bootstrapped, Founder Led, Independently Owned <span style="color: #ffeb3b;">Since 2020</span> With <span style="color: #ffeb3b;">Over 1,000,000 Entrepreneurs</span> Served!</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem;">A Destination for Your Journey</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 3rem;">Whether you're starting or growing, we'll guide you through the process.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Form Your Business</h3>
+                    <p>Let us guide you through the whole formation process.</p>
+                    <a href="#" class="btn btn-primary" style="margin-top: 1rem;">Learn More ›</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💰</div>
+                    <h3>Free Business Tax Consult</h3>
+                    <p>Our specialist accountant will review your finances with you to highlight where you can save money and offer practical advice.</p>
+                    <a href="#" class="btn btn-primary" style="margin-top: 1rem;">Learn More ›</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔔</div>
+                    <h3>Lifetime Compliance Alerts</h3>
+                    <p>Sit back and relax as we help you navigate through the crooks and crannies of ongoing state and IRS requirements.</p>
+                    <a href="#" class="btn btn-primary" style="margin-top: 1rem;">Learn More ›</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👨‍💼</div>
+                    <h3>Free Registered Agent</h3>
+                    <p>Professional registered agent safeguards small businesses against missed filings or lawsuits.</p>
+                    <a href="#" class="btn btn-primary" style="margin-top: 1rem;">Learn More ›</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">Your Personalized Dashboard</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 3rem;">Everything you need: Business essentials and reminders in one place.</p>
+            
+            <div class="dashboard-preview">
+                <div class="dashboard-content">
+                    <div class="dashboard-card">
+                        <h4>My Companies</h4>
+                        <div style="margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                                <span>SharpShave Barbers LLC</span>
+                                <span style="background: #4caf50; color: white; padding: 0.25rem 0.5rem; border-radius: 15px; font-size: 0.8rem;">Good Standing</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                                <span>PureGlow Haircare LLC</span>
+                                <span style="background: #4caf50; color: white; padding: 0.25rem 0.5rem; border-radius: 15px; font-size: 0.8rem;">Good Standing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4>Tasks to Complete</h4>
+                        <div style="margin: 1rem 0;">
+                            <p>📋 Schedule Tax Consultation</p>
+                            <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">28 Days Left</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4>Notifications</h4>
+                        <div style="margin: 1rem 0;">
+                            <div style="background: #e8f5e8; padding: 1rem; border-radius: 8px; border-left: 4px solid #4caf50;">
+                                <p style="font-weight: bold;">New Business Formed</p>
+                                <p>PureGlow Haircare LLC</p>
+                                <p style="color: #666; font-size: 0.8rem;">Order no. 424326957</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <main class="container">
+        <section class="intro-section loading">
+            <div class="intro-text">
+                <h1>Choose Your Business Structure</h1>
+                <p>We will guide you through the process. Use our resources to select a business formation type.</p>
+                <div class="tip">
+                    💡 Did you know LLCs are the most popular choice for startups?
+                </div>
+            </div>
+        </section>
+        
+        <section class="entity-selection loading">
+            <button class="entity-btn active" data-entity="llc">USA LLC</button>
+            <button class="entity-btn" data-entity="scorp">S-Corp</button>
+            <button class="entity-btn" data-entity="ccorp">UK LTD</button>
+            <button class="entity-btn" data-entity="nonprofit">UAE</button>
+        </section>
+        
+        <section class="llc-section loading" id="llc-content">
+            <div class="llc-info">
+                <h2>Limited Liability Companies (LLCs)</h2>
+                
+                <div class="feature-section">
+                    <div class="feature-header" data-feature="flexibility">
+                        <h3>Flexibility & Operational Ease</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="feature-content">
+                        LLCs offer unparalleled flexibility in management structure and operations. Unlike corporations, LLCs have fewer formal requirements and can be managed by members or appointed managers.
+                    </div>
+                </div>
+                
+                <div class="feature-section">
+                    <div class="feature-header" data-feature="ownership">
+                        <h3>Ownership & Management</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="feature-content">
+                        LLCs can have unlimited members and flexible ownership structures. Members can participate in management or appoint managers to run daily operations.
+                    </div>
+                </div>
+                
+                <div class="feature-section">
+                    <div class="feature-header" data-feature="taxation">
+                        <h3>Taxation Advantages</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="feature-content">
+                        LLCs enjoy pass-through taxation, meaning profits and losses flow through to members' personal tax returns, avoiding double taxation that corporations face.
+                    </div>
+                </div>
+                
+                <div class="feature-section">
+                    <div class="feature-header" data-feature="liability">
+                        <h3>Liability Protection</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="feature-content">
+                        Members' personal assets are protected from business debts and liabilities, providing a crucial shield for entrepreneurs and business owners.
+                    </div>
+                </div>
+                
+                <div class="feature-section">
+                    <div class="feature-header" data-feature="compliance">
+                        <h3>Compliance Requirements</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="feature-content">
+                        LLCs have minimal compliance requirements compared to corporations. No board meetings, shareholder meetings, or complex record-keeping requirements.
+                    </div>
+                </div>
+                
+                <div class="feature-section">
+                    <div class="feature-header" data-feature="financing">
+                        <h3>Financing Options</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="feature-content">
+                        While LLCs can't issue stock, they can raise capital through member investments, business loans, and other financing methods suitable for growing businesses.
+                    </div>
+                </div>
+                
+                <div class="feature-section">
+                    <div class="feature-header" data-feature="choice">
+                        <h3>Great Choice For</h3>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="feature-content">
+                        Small businesses, startups, real estate investors, consultants, and entrepreneurs who want liability protection with operational flexibility.
+                    </div>
+                </div>
+                
+                <button class="start-llc-btn">START YOUR LLC</button>
+            </div>
+            
+            <div class="llc-image">
+                <div class="business-woman">
+                    <div>
+                        <h3>Your Business Journey Starts Here</h3>
+                        <p>Professional woman working on laptop in modern office setting</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+
+    <!-- Customer Support Section -->
+    <section class="customer-support">
+        <div class="container">
+            <div class="support-content">
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Customer support is our priority</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">We put customers first. That means when you need to talk to a human, you can reach a human.</p>
+                    
+                    <ul class="support-features">
+                        <li>Real help from real people</li>
+                        <li>Industry Leading Service</li>
+                        <li>English and Spanish-speaking</li>
+                    </ul>
+                    
+                    <a href="#" class="btn btn-primary" style="margin-top: 2rem;">Contact Our Customer Support</a>
+                </div>
+                <div class="support-image">
+                    <p>Professional customer support team ready to help you succeed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entity Types Section -->
+    <section class="entity-types">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">Find the Entity That's Right For You</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 3rem;">Bizee will guide you through the process. Use our resources to select a business formation type.</p>
+            
+            <div class="entity-grid">
+                <div class="entity-tab active">LLC</div>
+                <div class="entity-tab">S-Corp</div>
+                <div class="entity-tab">C-Corp</div>
+                <div class="entity-tab">Non-Profit</div>
+            </div>
+            
+            <div class="entity-details">
+                <div class="entity-content">
+                    <div>
+                        <h3 style="font-size: 2rem; margin-bottom: 2rem;">Limited Liability Companies (LLCs)</h3>
+                        <ul class="entity-features">
+                            <li>Flexibility & Operational Ease</li>
+                            <li>Ownership & Management</li>
+                            <li>Taxation Advantages</li>
+                            <li>Liability Protection</li>
+                            <li>Compliance Requirements</li>
+                            <li>Financing Options</li>
+                            <li>Great Choice For</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary" style="margin-top: 2rem;">Start Your LLC</a>
+                    </div>
+                    <div class="entity-image">
+                        <div>
+                            <h4>Perfect for small businesses and startups</h4>
+                            <p style="margin-top: 1rem;">Flexible structure with personal liability protection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews">
+        <div class="container">
+            <div class="reviews-content">
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Why do over 1,000,000 businesses trust Bizee?</h2>
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"Anna was very professional. I felt very confident in the information provided regarding filing taxes for my newly formed small business."</p>
+                        <p style="margin-top: 1rem; font-weight: bold;">- Verified Customer</p>
+                    </div>
+                    <p style="text-align: center; margin-top: 2rem;">
+                        <span style="color: #4caf50;">★</span> Excellent 4.6 out of 5 
+                        <span style="color: #666;">(21,652 Reviews)</span>
+                    </p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="background: linear-gradient(135deg, #244705, #ff7043); padding: 3rem; border-radius: 20px; color: white;">
+                        <h3 style="font-size: 2rem; margin-bottom: 1rem;">Trusted by Entrepreneurs</h3>
+                        <p style="font-size: 1.2rem;">Join over 1 million business owners who chose Bizee for their business formation needs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p style="margin-bottom: 1rem;">1 (888) 462-3453</p>
+                    <p style="margin-bottom: 1rem;">SUPPORT@INCFILE.COM</p>
+                    <p style="color: #ccc;">Support is available<br>Monday - Friday from 9 a.m. to 6 p.m. CST</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Entity Types</h3>
+                    <ul>
+                        <li><a href="#">USA LLC</a></li>
+                        <li><a href="#">S Corporation</a></li>
+                        <li><a href="#">UK LTD</a></li>
+                        <li><a href="#">Nonprofit</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Registered Agent</a></li>
+                        <li><a href="#">How to Get Started</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">Tax Consultation</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2025 Bizee. All rights reserved.
+    </div>
+</div>
+</footer>
+<script>
+  const welcomeText = document.getElementById('welcome-text');
+  const logoFade = document.getElementById('logo-fade');
+  const welcomeOverlay = document.getElementById('welcome-overlay');
+
+  // After typing animation (3s), fade out typing text and fade in logo
+  setTimeout(() => {
+    welcomeText.style.transition = 'opacity 1.5s ease';
+    welcomeText.style.opacity = '1';
+
+    logoFade.style.opacity = '1';
+
+    // After logo fades in, keep it visible for 2s then fade out entire overlay
+    setTimeout(() => {
+      welcomeOverlay.style.transition = 'opacity 1.5s ease';
+      welcomeOverlay.style.opacity = '0';
+
+      // After fade out remove overlay from view
+      setTimeout(() => {
+        welcomeOverlay.style.display = 'none';
+      }, 1500);
+    }, 2000);
+  }, 3500);
+        // Entity selection functionality
+        const entityButtons = document.querySelectorAll('.entity-btn');
+        const llcContent = document.getElementById('llc-content');
+        
+        entityButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                entityButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const entity = button.dataset.entity;
+                if (entity === 'llc') {
+                    llcContent.style.display = 'grid';
+                } else {
+                    llcContent.style.display = 'none';
+                    // You can add content for other entity types here
+                }
+            });
+        });
+        
+        // Feature expansion functionality
+        const featureHeaders = document.querySelectorAll('.feature-header');
+        
+        featureHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('.expand-icon');
+                
+                if (content.classList.contains('active')) {
+                    content.classList.remove('active');
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    // Close all other features
+                    featureHeaders.forEach(h => {
+                        h.nextElementSibling.classList.remove('active');
+                        h.querySelector('.expand-icon').style.transform = 'rotate(0deg)';
+                    });
+                    
+                    content.classList.add('active');
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+        
+        // Add smooth animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.feature-section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.loading').forEach(element => {
+                element.style.opacity = '1';
+            });
+        });
+        
+        // Add click effects to buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.pointerEvents = 'none';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        // Add CSS for ripple effect
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
